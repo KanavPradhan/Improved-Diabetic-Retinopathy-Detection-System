@@ -1,3 +1,4 @@
+
 # Python
 __pycache__/
 *.py[cod]
@@ -25,8 +26,15 @@ desktop.ini
 *.tmp
 *.bak
 
-# Local model outputs
+# Local datasets
+data/
+
+# Generated outputs
+outputs/
+
+# Model artifacts
 *.h5
 *.keras
 *.pkl
 *.joblib
+*.npz
