@@ -46,7 +46,9 @@ def collect_predictions(model, dataset):
             verbose=0,
         ).reshape(-1)
 
-        all_labels.extend(labels.numpy().astype(int))
+        all_labels.extend(
+            labels.numpy().reshape(-1).astype(int)
+        )
         all_probabilities.extend(probabilities)
 
     y_true = np.asarray(all_labels, dtype=int)
