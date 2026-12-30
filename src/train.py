@@ -17,10 +17,12 @@ from src.config import (
     REDUCE_LR_PATIENCE,
     REDUCE_LR_FACTOR,
     MIN_LEARNING_RATE,
+    TRAIN_DIR,
+    VAL_DIR,
     create_output_directories,
 )
 
-from src.data_loader import load_all_datasets
+from src.data_loader import load_dataset
 from src.models import build_custom_cnn, build_mobilenetv2
 
 
@@ -47,9 +49,18 @@ def train_model(model_type: str, pilot: bool = False):
     else:
         raise ValueError(f"Unsupported model: {model_type}")
 
-    train_ds, val_ds, _ = load_all_datasets(
+    train_ds = load_dataset(
+        directory=TRAIN_DIR,
         image_size=image_size,
         batch_size=batch_size,
+        shuffle=True,
+    )
+
+    val_ds = load_dataset(
+        directory=VAL_DIR,
+        image_size=image_size,
+        batch_size=batch_size,
+        shuffle=False,
     )
 
     callbacks = []
